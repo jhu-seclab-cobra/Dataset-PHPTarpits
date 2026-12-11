@@ -14,7 +14,7 @@
 - **Source:** `tools/cve-usage/dump.php` `V`
 
 ### Defining construct
-- **Definition:** A construct that a case exercises, taken from the node type and variant its directory names, or for a case adapted from TestabilityTarpits from the constructs its files hold beyond a baseline program.
+- **Definition:** A construct that a case exercises, taken from the node type and variant its directory names, or for a case under `patterns/` from the constructs its files hold beyond a baseline program.
 - **Example:** `extends/Expr_FuncCall/str_callee` → the defining construct `Expr_FuncCall[callee=Scalar_String]`.
 - **Source:** `tools/cve-usage/run.py` `VARIANT`; `tools/cve-usage/run.py` `RENAMED`; `tools/cve-usage/run.py` `BASELINE`; `meta.json` `cve_usage`
 
