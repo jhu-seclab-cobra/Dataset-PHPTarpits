@@ -1,0 +1,51 @@
+{
+  "name": "patterns/105_conditional_include_overwrite",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "__file__@outer.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "outer.php:4",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "outer.php:4",
+      "callee": "__file__@defaults.php"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:7"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "Expr_Include[type=include]",
+    "repositories": 101,
+    "repositories_percent": 77.7,
+    "occurrences": 12474,
+    "snapshots": 226,
+    "defining_constructs": {
+      "Expr_BinaryOp_Identical": 111,
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101,
+      "Stmt_If": 129
+    }
+  }
+}

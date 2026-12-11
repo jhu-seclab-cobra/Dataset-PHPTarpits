@@ -1,0 +1,61 @@
+{
+  "name": "patterns/102_branch_selects_method_result",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "rawview::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "escapedview::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "rawview::render@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "escapedview::render@main.php:13"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:19",
+      "sink": "main.php:22"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "func:htmlspecialchars",
+    "repositories": 96,
+    "repositories_percent": 73.8,
+    "occurrences": 4139,
+    "snapshots": 218,
+    "defining_constructs": {
+      "Expr_BinaryOp_Identical": 111,
+      "Expr_FuncCall": 129,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Expr_Ternary": 111,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Return": 125,
+      "func:htmlspecialchars": 96
+    }
+  }
+}

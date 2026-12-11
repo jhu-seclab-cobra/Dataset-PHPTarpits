@@ -1,0 +1,35 @@
+{
+  "name": "patterns/103_str_replace_count_out",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:4",
+      "callee": "str_replace@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:6"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:str_replace",
+    "repositories": 110,
+    "repositories_percent": 84.6,
+    "occurrences": 18874,
+    "snapshots": 237,
+    "defining_constructs": {
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "func:str_replace": 110
+    }
+  }
+}

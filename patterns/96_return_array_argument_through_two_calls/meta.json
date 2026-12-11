@@ -1,0 +1,57 @@
+{
+  "name": "patterns/96_return_array_argument_through_two_calls",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "leaf@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "bridge@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "bridge@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:13",
+      "sink": "main.php:17"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:13",
+      "sink": "main.php:15"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Function",
+    "repositories": 112,
+    "repositories_percent": 86.2,
+    "occurrences": 32421,
+    "snapshots": 240,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_FuncCall": 129,
+      "Stmt_Function": 112,
+      "Stmt_Return": 125
+    }
+  }
+}

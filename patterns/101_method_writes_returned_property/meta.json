@@ -1,0 +1,91 @@
+{
+  "name": "patterns/101_method_writes_returned_property",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:35",
+      "callee": "rows::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:36",
+      "callee": "rows::add@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:37",
+      "callee": "rows::put@main.php:13"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:38",
+      "callee": "rows::setname@main.php:23"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:39",
+      "callee": "rows::all@main.php:18"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:41",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:43",
+      "callee": "rows::all@main.php:18"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:43",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:45",
+      "callee": "rows::getname@main.php:28"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:45",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:34",
+      "sink": "main.php:41"
+    },
+    {
+      "type": 79,
+      "source": "main.php:34",
+      "sink": "main.php:43"
+    },
+    {
+      "type": 79,
+      "source": "main.php:34",
+      "sink": "main.php:45"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Property",
+    "repositories": 102,
+    "repositories_percent": 78.5,
+    "occurrences": 109298,
+    "snapshots": 225,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Scalar_Int": 129,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125
+    }
+  }
+}

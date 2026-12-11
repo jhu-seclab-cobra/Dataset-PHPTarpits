@@ -1,0 +1,101 @@
+{
+  "name": "patterns/109_require_once_skips_loaded_file",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "first_ex/main.php:3",
+      "callee": "require_once@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "first_ex/main.php:3",
+      "callee": "__file__@first_ex/leaf.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "first_ex/main.php:5",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "first_ex/main.php:5",
+      "callee": "__file__@first_ex/outer.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "first_ex/main.php:7",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "first_ex/outer.php:3",
+      "callee": "require_once@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "first_ex/outer.php:3",
+      "callee": "__file__@first_ex/leaf.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "second_ex/main.php:3",
+      "callee": "require_once@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "second_ex/main.php:3",
+      "callee": "__file__@second_ex/leaf.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "second_ex/main.php:5",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "second_ex/main.php:5",
+      "callee": "__file__@second_ex/outer.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "second_ex/main.php:7",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "second_ex/outer.php:3",
+      "callee": "require_once@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "second_ex/outer.php:3",
+      "callee": "__file__@second_ex/leaf.php"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "second_ex/main.php:4",
+      "sink": "second_ex/main.php:7"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "first_ex/leaf.php:3",
+      "sink": "first_ex/main.php:7"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_Include[type=include]",
+    "repositories": 101,
+    "repositories_percent": 77.7,
+    "occurrences": 12474,
+    "snapshots": 226,
+    "defining_constructs": {
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101,
+      "Expr_Include[type=require_once]": 102
+    }
+  }
+}

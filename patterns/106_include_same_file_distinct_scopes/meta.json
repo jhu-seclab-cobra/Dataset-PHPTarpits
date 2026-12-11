@@ -1,0 +1,76 @@
+{
+  "name": "patterns/106_include_same_file_distinct_scopes",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "__file__@wrap.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "__file__@wrap.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "showlocal@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "wrap.php:3",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "wrap.php:3",
+      "callee": "__file__@lib.php"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "lib.php:3",
+      "sink": "main.php:8"
+    },
+    {
+      "type": 79,
+      "source": "lib.php:3",
+      "sink": "main.php:14"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "Expr_Include[type=include]",
+    "repositories": 101,
+    "repositories_percent": 77.7,
+    "occurrences": 12474,
+    "snapshots": 226,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101,
+      "Stmt_Function": 112
+    }
+  }
+}

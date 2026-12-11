@@ -1,0 +1,49 @@
+{
+  "name": "patterns/99_fluent_setter_then_read",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:21",
+      "callee": "page::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "page::settitle@main.php:7"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "page::show@main.php:13"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:20",
+      "sink": "main.php:16"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Property",
+    "repositories": 102,
+    "repositories_percent": 78.5,
+    "occurrences": 109298,
+    "snapshots": 225,
+    "defining_constructs": {
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125
+    }
+  }
+}

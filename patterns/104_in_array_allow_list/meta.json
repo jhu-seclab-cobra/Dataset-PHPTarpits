@@ -1,0 +1,49 @@
+{
+  "name": "patterns/104_in_array_allow_list",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "in_array@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:4",
+      "sink": "main.php:10"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:4",
+      "sink": "main.php:7"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:in_array",
+    "repositories": 103,
+    "repositories_percent": 79.2,
+    "occurrences": 21331,
+    "snapshots": 228,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "Stmt_Else": 127,
+      "Stmt_If": 129,
+      "func:in_array": 103
+    }
+  }
+}

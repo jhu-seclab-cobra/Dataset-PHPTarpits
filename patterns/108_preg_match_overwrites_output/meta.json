@@ -1,0 +1,51 @@
+{
+  "name": "patterns/108_preg_match_overwrites_output",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:4",
+      "callee": "preg_match@Builtin[pcre]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "preg_match@Builtin[pcre]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:6"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:9"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:preg_match",
+    "repositories": 101,
+    "repositories_percent": 77.7,
+    "occurrences": 18796,
+    "snapshots": 226,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "Scalar_Int": 129,
+      "func:preg_match": 101
+    }
+  }
+}

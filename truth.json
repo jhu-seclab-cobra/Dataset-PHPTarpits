@@ -21840,5 +21840,643 @@
         "sink": "first_ex.php:5"
       }
     ]
+  },
+  {
+    "name": "patterns/96_return_array_argument_through_two_calls",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:10",
+        "callee": "leaf@main.php:3"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:15",
+        "callee": "bridge@main.php:8"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:15",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:17",
+        "callee": "bridge@main.php:8"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:17",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "main.php:13",
+        "sink": "main.php:17"
+      }
+    ],
+    "false_positives": [
+      {
+        "type": 79,
+        "source": "main.php:13",
+        "sink": "main.php:15"
+      }
+    ]
+  },
+  {
+    "name": "patterns/97_array_assignment_copy_isolation",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:8",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:10",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:14",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "main.php:3",
+        "sink": "main.php:10"
+      },
+      {
+        "type": 79,
+        "source": "main.php:3",
+        "sink": "main.php:14"
+      }
+    ],
+    "false_positives": [
+      {
+        "type": 79,
+        "source": "main.php:3",
+        "sink": "main.php:8"
+      }
+    ]
+  },
+  {
+    "name": "patterns/98_header_location_from_request",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:5",
+        "callee": "header@Builtin[standard]"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 601,
+        "source": "main.php:3",
+        "sink": "main.php:5"
+      }
+    ],
+    "false_positives": []
+  },
+  {
+    "name": "patterns/99_fluent_setter_then_read",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:16",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:21",
+        "callee": "page::__construct@Builtin[Core]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:22",
+        "callee": "page::settitle@main.php:7"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:22",
+        "callee": "page::show@main.php:13"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "main.php:20",
+        "sink": "main.php:16"
+      }
+    ],
+    "false_positives": []
+  },
+  {
+    "name": "patterns/100_method_writes_property_element",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:24",
+        "callee": "collection::__construct@main.php:7"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:25",
+        "callee": "collection::add@main.php:12"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:26",
+        "callee": "collection::put@main.php:17"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:27",
+        "callee": "collection::put@main.php:17"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:29",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:31",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:33",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:35",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "main.php:23",
+        "sink": "main.php:29"
+      },
+      {
+        "type": 79,
+        "source": "main.php:23",
+        "sink": "main.php:31"
+      },
+      {
+        "type": 79,
+        "source": "main.php:23",
+        "sink": "main.php:33"
+      }
+    ],
+    "false_positives": [
+      {
+        "type": 79,
+        "source": "main.php:23",
+        "sink": "main.php:35"
+      }
+    ]
+  },
+  {
+    "name": "patterns/101_method_writes_returned_property",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:35",
+        "callee": "rows::__construct@Builtin[Core]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:36",
+        "callee": "rows::add@main.php:8"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:37",
+        "callee": "rows::put@main.php:13"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:38",
+        "callee": "rows::setname@main.php:23"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:39",
+        "callee": "rows::all@main.php:18"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:41",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:43",
+        "callee": "rows::all@main.php:18"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:43",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:45",
+        "callee": "rows::getname@main.php:28"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:45",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "main.php:34",
+        "sink": "main.php:41"
+      },
+      {
+        "type": 79,
+        "source": "main.php:34",
+        "sink": "main.php:43"
+      },
+      {
+        "type": 79,
+        "source": "main.php:34",
+        "sink": "main.php:45"
+      }
+    ],
+    "false_positives": []
+  },
+  {
+    "name": "patterns/102_branch_selects_method_result",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:15",
+        "callee": "htmlspecialchars@Builtin[standard]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:20",
+        "callee": "rawview::__construct@Builtin[Core]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:20",
+        "callee": "escapedview::__construct@Builtin[Core]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:22",
+        "callee": "rawview::render@main.php:5"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:22",
+        "callee": "escapedview::render@main.php:13"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:22",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "main.php:19",
+        "sink": "main.php:22"
+      }
+    ],
+    "false_positives": []
+  },
+  {
+    "name": "patterns/103_str_replace_count_out",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:4",
+        "callee": "str_replace@Builtin[standard]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:6",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [],
+    "false_positives": [
+      {
+        "type": 79,
+        "source": "main.php:3",
+        "sink": "main.php:6"
+      }
+    ]
+  },
+  {
+    "name": "patterns/104_in_array_allow_list",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:5",
+        "callee": "in_array@Builtin[standard]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:7",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:10",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "main.php:4",
+        "sink": "main.php:10"
+      }
+    ],
+    "false_positives": [
+      {
+        "type": 79,
+        "source": "main.php:4",
+        "sink": "main.php:7"
+      }
+    ]
+  },
+  {
+    "name": "patterns/105_conditional_include_overwrite",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:5",
+        "callee": "include@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:5",
+        "callee": "__file__@outer.php"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:7",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "outer.php:4",
+        "callee": "include@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "outer.php:4",
+        "callee": "__file__@defaults.php"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "main.php:3",
+        "sink": "main.php:7"
+      }
+    ],
+    "false_positives": []
+  },
+  {
+    "name": "patterns/106_include_same_file_distinct_scopes",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:6",
+        "callee": "include@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:6",
+        "callee": "__file__@wrap.php"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:8",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:12",
+        "callee": "include@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:12",
+        "callee": "__file__@wrap.php"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:14",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:15",
+        "callee": "showlocal@main.php:3"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "wrap.php:3",
+        "callee": "include@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "wrap.php:3",
+        "callee": "__file__@lib.php"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "lib.php:3",
+        "sink": "main.php:8"
+      },
+      {
+        "type": 79,
+        "source": "lib.php:3",
+        "sink": "main.php:14"
+      }
+    ],
+    "false_positives": []
+  },
+  {
+    "name": "patterns/107_include_writes_object_property",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:8",
+        "callee": "box::__construct@Builtin[Core]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:9",
+        "callee": "include@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:9",
+        "callee": "__file__@lib.php"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:11",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "lib.php:3",
+        "sink": "main.php:11"
+      }
+    ],
+    "false_positives": []
+  },
+  {
+    "name": "patterns/108_preg_match_overwrites_output",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:4",
+        "callee": "preg_match@Builtin[pcre]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:6",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:7",
+        "callee": "preg_match@Builtin[pcre]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:9",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "main.php:3",
+        "sink": "main.php:6"
+      }
+    ],
+    "false_positives": [
+      {
+        "type": 79,
+        "source": "main.php:3",
+        "sink": "main.php:9"
+      }
+    ]
+  },
+  {
+    "name": "patterns/109_require_once_skips_loaded_file",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "first_ex/main.php:3",
+        "callee": "require_once@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "first_ex/main.php:3",
+        "callee": "__file__@first_ex/leaf.php"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "first_ex/main.php:5",
+        "callee": "include@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "first_ex/main.php:5",
+        "callee": "__file__@first_ex/outer.php"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "first_ex/main.php:7",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "first_ex/outer.php:3",
+        "callee": "require_once@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "first_ex/outer.php:3",
+        "callee": "__file__@first_ex/leaf.php"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "second_ex/main.php:3",
+        "callee": "require_once@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "second_ex/main.php:3",
+        "callee": "__file__@second_ex/leaf.php"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "second_ex/main.php:5",
+        "callee": "include@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "second_ex/main.php:5",
+        "callee": "__file__@second_ex/outer.php"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "second_ex/main.php:7",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "second_ex/outer.php:3",
+        "callee": "require_once@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "second_ex/outer.php:3",
+        "callee": "__file__@second_ex/leaf.php"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "second_ex/main.php:4",
+        "sink": "second_ex/main.php:7"
+      }
+    ],
+    "false_positives": [
+      {
+        "type": 79,
+        "source": "first_ex/leaf.php:3",
+        "sink": "first_ex/main.php:7"
+      }
+    ]
   }
 ]

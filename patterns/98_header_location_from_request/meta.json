@@ -1,0 +1,30 @@
+{
+  "name": "patterns/98_header_location_from_request",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "header@Builtin[standard]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 601,
+      "source": "main.php:3",
+      "sink": "main.php:5"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "func:header",
+    "repositories": 120,
+    "repositories_percent": 92.3,
+    "occurrences": 11631,
+    "snapshots": 248,
+    "defining_constructs": {
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "func:header": 120
+    }
+  }
+}
