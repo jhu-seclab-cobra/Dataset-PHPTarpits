@@ -2,7 +2,7 @@
 
 > A tarpit is a code pattern that traps static analyzers, after [Testability Tarpits](https://github.com/enferas/TestabilityTarpits) (Al Kassar et al., NDSS 2022).
 
-Labeled PHP taint-analysis benchmark: 259 cases covering every non-structural PHP 8 AST node type.
+Labeled PHP taint-analysis benchmark: 273 cases covering every non-structural PHP 8 AST node type.
 
 ## Install
 
@@ -37,11 +37,11 @@ Each case directory holds its PHP files (usually `main.php` and any files it inc
 | Directory | Organized by | Cases | True positives | False positives | Call edges |
 |---|---|---|---|---|---|
 | `extends/` | [PHP-Parser](https://github.com/nikic/PHP-Parser) node type (`Expr_*`, `Stmt_*`, `Scalar_*`) | 163 | 665 | 645 | 1,757 |
-| `patterns/` | analysis challenge, from [TestabilityTarpits](https://github.com/enferas/TestabilityTarpits) | 96 | 118 | 322 | 416 |
-| Total | | 259 | 783 | 967 | 2,173 |
+| `patterns/` | analysis challenge: 96 from [TestabilityTarpits](https://github.com/enferas/TestabilityTarpits), 14 added here | 110 | 137 | 329 | 494 |
+| Total | | 273 | 802 | 974 | 2,251 |
 
 - `extends/` covers all 142 non-structural AST node types of PHP 8+. A node type with several variants has one subdirectory per variant, e.g. `extends/Expr_FuncCall/str_callee`.
-- `patterns/` keeps the 96 PHP patterns of TestabilityTarpits, corrected to PHP 8 syntax and labeled, e.g. `patterns/02_global_variables`. Changes are listed in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md).
+- `patterns/` keeps the 96 PHP patterns of TestabilityTarpits (`patterns/01_` to `patterns/95_`), corrected to PHP 8 syntax and labeled, e.g. `patterns/02_global_variables`. Changes are listed in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). This repository adds 14 cases of its own, `patterns/96_return_array_argument_through_two_calls` to `patterns/109_require_once_skips_loaded_file`, in the same layout.
 
 ## Format
 
@@ -70,13 +70,13 @@ Each case directory holds its PHP files (usually `main.php` and any files it inc
 
 | Repositories containing the case's rarest construct | Cases | True positives | False positives |
 |---|---|---|---|
-| ≥ 50% | 164 | 526 | 571 |
+| ≥ 50% | 178 | 545 | 578 |
 | 10–50% | 73 | 210 | 354 |
 | above 0, below 10% | 18 | 34 | 32 |
 | 0 | 4 | 13 | 10 |
-| Total | 259 | 783 | 967 |
+| Total | 273 | 802 | 974 |
 
-Weighting each true positive by its case's share gives 466.4 of 783.
+Weighting each true positive by its case's share gives 481.7 of 802.
 
 Cases found in fewer than 10% of the repositories (repositories of 130):
 
@@ -136,7 +136,7 @@ If you use PHPTarpits, please cite the paper it accompanies:
 }
 ```
 
-The `patterns/` cases derive from TestabilityTarpits; please also cite:
+`patterns/01_` to `patterns/95_` derive from TestabilityTarpits; please also cite:
 
 ```bibtex
 @inproceedings{alkassar2022testability,
