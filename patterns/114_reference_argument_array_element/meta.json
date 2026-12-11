@@ -1,0 +1,62 @@
+{
+  "name": "patterns/114_reference_argument_array_element",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "store@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "store@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:13"
+    },
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:15"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:17"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Param[byRef]",
+    "repositories": 92,
+    "repositories_percent": 70.8,
+    "occurrences": 10401,
+    "snapshots": 208,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_FuncCall": 129,
+      "Param[byRef]": 92,
+      "Stmt_Function": 112
+    }
+  }
+}

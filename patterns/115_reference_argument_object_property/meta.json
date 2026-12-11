@@ -1,0 +1,55 @@
+{
+  "name": "patterns/115_reference_argument_object_property",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "page::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "store@main.php:9"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:18",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:14",
+      "sink": "main.php:18"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:14",
+      "sink": "main.php:20"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Param[byRef]",
+    "repositories": 92,
+    "repositories_percent": 70.8,
+    "occurrences": 10401,
+    "snapshots": 208,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Param[byRef]": 92,
+      "Stmt_Class": 104,
+      "Stmt_Function": 112,
+      "Stmt_Property": 102
+    }
+  }
+}

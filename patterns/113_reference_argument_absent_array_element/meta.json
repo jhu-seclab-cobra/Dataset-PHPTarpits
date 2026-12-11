@@ -1,0 +1,51 @@
+{
+  "name": "patterns/113_reference_argument_absent_array_element",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "store@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "store@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:12"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:14"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Param[byRef]",
+    "repositories": 92,
+    "repositories_percent": 70.8,
+    "occurrences": 10401,
+    "snapshots": 208,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "Param[byRef]": 92,
+      "Stmt_Function": 112
+    }
+  }
+}

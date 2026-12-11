@@ -1,0 +1,60 @@
+{
+  "name": "patterns/119_object_write_before_exception",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "strlen@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "exception::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "form::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "fill@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:16",
+      "sink": "main.php:22"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "Expr_Throw",
+    "repositories": 82,
+    "repositories_percent": 63.1,
+    "occurrences": 28264,
+    "snapshots": 202,
+    "defining_constructs": {
+      "Expr_BinaryOp_Greater": 120,
+      "Expr_FuncCall": 129,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Expr_Throw": 82,
+      "Scalar_Int": 129,
+      "Stmt_Catch": 91,
+      "Stmt_Class": 104,
+      "Stmt_Function": 112,
+      "Stmt_If": 129,
+      "Stmt_Property": 102,
+      "Stmt_TryCatch": 91,
+      "func:strlen": 108
+    }
+  }
+}

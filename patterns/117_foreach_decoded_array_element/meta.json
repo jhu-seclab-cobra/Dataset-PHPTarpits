@@ -1,0 +1,54 @@
+{
+  "name": "patterns/117_foreach_decoded_array_element",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:4",
+      "callee": "json_decode@Builtin[json]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "count@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:9"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:6"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:json_decode",
+    "repositories": 89,
+    "repositories_percent": 68.5,
+    "occurrences": 2784,
+    "snapshots": 204,
+    "defining_constructs": {
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_ConstFetch": 128,
+      "Expr_FuncCall": 129,
+      "Stmt_Foreach": 118,
+      "func:count": 111,
+      "func:json_decode": 89
+    }
+  }
+}

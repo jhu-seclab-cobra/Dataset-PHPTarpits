@@ -1,0 +1,46 @@
+{
+  "name": "patterns/118_include_once_reassigns_variable",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "include_once@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "__file__@sanitize.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "sanitize.php:3",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    }
+  ],
+  "true_positives": [],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:7"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_Include[type=include_once]",
+    "repositories": 83,
+    "repositories_percent": 63.8,
+    "occurrences": 8918,
+    "snapshots": 148,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "Expr_Include": 124,
+      "Expr_Include[type=include_once]": 83,
+      "func:htmlspecialchars": 96
+    }
+  }
+}
