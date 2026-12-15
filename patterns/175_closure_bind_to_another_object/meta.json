@@ -1,0 +1,79 @@
+{
+  "name": "patterns/175_closure_bind_to_another_object",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "page::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "page::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "page::renderer@main.php:7"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "closure::bind@Builtin[Core]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:22",
+      "callee": "{closure}@main.php:9"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:24",
+      "callee": "{closure}@main.php:9"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:24",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:15",
+      "sink": "main.php:22"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:15",
+      "sink": "main.php:24"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_Closure",
+    "repositories": 70,
+    "repositories_percent": 53.8,
+    "occurrences": 9404,
+    "snapshots": 182,
+    "defining_constructs": {
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "Expr_FuncCall[callee=Expr_Variable]": 72,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Expr_StaticCall": 98,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125
+    }
+  }
+}

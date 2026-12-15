@@ -1,0 +1,59 @@
+{
+  "name": "patterns/169_enum_case_identity_in_format_selection",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "displayformat@main.php:9"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:14",
+      "sink": "main.php:19"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:14",
+      "sink": "main.php:22"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Enum",
+    "repositories": 3,
+    "repositories_percent": 2.3,
+    "occurrences": 7,
+    "snapshots": 14,
+    "defining_constructs": {
+      "Expr_BinaryOp_Identical": 111,
+      "Expr_ClassConstFetch": 90,
+      "Expr_FuncCall": 129,
+      "Expr_Ternary": 111,
+      "Stmt_ElseIf": 98,
+      "Stmt_Enum": 3,
+      "Stmt_EnumCase": 3,
+      "Stmt_Function": 112,
+      "Stmt_If": 129,
+      "Stmt_Return": 125,
+      "func:htmlspecialchars": 96
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "patterns/160_trait_callback_with_static_class",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "array_map@Builtin[standard]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:7",
+      "callee": "catalog::format@main.php:15"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:7",
+      "callee": "preview::format@main.php:23"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "implode@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:32",
+      "callee": "catalog::render@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:32",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:34",
+      "callee": "catalog::render@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:34",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:29",
+      "sink": "main.php:34"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:29",
+      "sink": "main.php:32"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Trait",
+    "repositories": 23,
+    "repositories_percent": 17.7,
+    "occurrences": 433,
+    "snapshots": 35,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_ClassConstFetch": 90,
+      "Expr_FuncCall": 129,
+      "Expr_StaticCall": 98,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Return": 125,
+      "Stmt_Trait": 23,
+      "Stmt_TraitUse": 31,
+      "func:array_map": 84,
+      "func:htmlspecialchars": 96,
+      "func:implode": 94
+    }
+  }
+}

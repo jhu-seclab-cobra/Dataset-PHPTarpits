@@ -1,0 +1,85 @@
+{
+  "name": "patterns/166_stream_copy_to_stream_before_fpassthru",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:4",
+      "callee": "fopen@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "fopen@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "fwrite@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "rewind@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "stream_copy_to_stream@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "fclose@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "rewind@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "fpassthru@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "fclose@Builtin[standard]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:14"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:11"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:stream_copy_to_stream",
+    "repositories": 11,
+    "repositories_percent": 8.5,
+    "occurrences": 50,
+    "snapshots": 21,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "func:fclose": 94,
+      "func:fopen": 95,
+      "func:fpassthru": 25,
+      "func:fwrite": 86,
+      "func:rewind": 35,
+      "func:stream_copy_to_stream": 11
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "patterns/171_destructuring_an_arrayaccess_object",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "isset@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:29",
+      "callee": "unset@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:34",
+      "callee": "profile::__construct@main.php:7"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:35",
+      "callee": "profile::offsetget@main.php:17"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:37",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:39",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:33",
+      "sink": "main.php:37"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:33",
+      "sink": "main.php:39"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_List",
+    "repositories": 96,
+    "repositories_percent": 73.8,
+    "occurrences": 8790,
+    "snapshots": 219,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_Isset": 123,
+      "Expr_List": 96,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125,
+      "Stmt_Unset": 105,
+      "magic:__construct": 97
+    }
+  }
+}

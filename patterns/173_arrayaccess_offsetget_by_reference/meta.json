@@ -1,0 +1,76 @@
+{
+  "name": "patterns/173_arrayaccess_offsetget_by_reference",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "isset@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:24",
+      "callee": "unset@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:29",
+      "callee": "record::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:30",
+      "callee": "record::offsetget@main.php:12"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:31",
+      "callee": "trim@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:33",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:35",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:28",
+      "sink": "main.php:33"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:28",
+      "sink": "main.php:35"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Stmt_ClassMethod[byRef]",
+    "repositories": 46,
+    "repositories_percent": 35.4,
+    "occurrences": 416,
+    "snapshots": 89,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_AssignRef": 74,
+      "Expr_FuncCall": 129,
+      "Expr_Isset": 123,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_ClassMethod[byRef]": 46,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125,
+      "Stmt_Unset": 105,
+      "func:trim": 105
+    }
+  }
+}

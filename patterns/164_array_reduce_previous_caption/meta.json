@@ -1,0 +1,58 @@
+{
+  "name": "patterns/164_array_reduce_previous_caption",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "array_reduce@Builtin[standard]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:13",
+      "callee": "breadcrumb@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:12",
+      "sink": "main.php:7"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:12",
+      "sink": "main.php:15"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:array_reduce",
+    "repositories": 18,
+    "repositories_percent": 13.8,
+    "occurrences": 77,
+    "snapshots": 31,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_BinaryOp_NotIdentical": 108,
+      "Expr_ConstFetch": 128,
+      "Expr_FuncCall": 129,
+      "NullableType": 29,
+      "Stmt_Function": 112,
+      "Stmt_If": 129,
+      "Stmt_Return": 125,
+      "func:array_reduce": 18
+    }
+  }
+}

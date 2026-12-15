@@ -1,0 +1,77 @@
+{
+  "name": "patterns/174_arrayobject_append_and_exchange_array",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:4",
+      "callee": "arrayobject::__construct@Builtin[SPL]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "arrayobject::append@Builtin[SPL]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "arrayobject::offsetget@Builtin[SPL]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "arrayobject::exchangearray@Builtin[SPL]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "arrayobject::offsetget@Builtin[SPL]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:7"
+    },
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:10"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:12"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_New",
+    "repositories": 120,
+    "repositories_percent": 92.3,
+    "occurrences": 115917,
+    "snapshots": 247,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Scalar_Int": 129
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "patterns/172_arrayaccess_assignment_to_normalized_key",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "strtolower@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "isset@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "strtolower@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "strtolower@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:24",
+      "callee": "strtolower@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:24",
+      "callee": "unset@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:34",
+      "callee": "formfields::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:35",
+      "callee": "formfields::offsetset@main.php:17"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:36",
+      "callee": "formfields::export@main.php:27"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:38",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:33",
+      "sink": "main.php:38"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "func:strtolower",
+    "repositories": 102,
+    "repositories_percent": 78.5,
+    "occurrences": 9923,
+    "snapshots": 226,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_FuncCall": 129,
+      "Expr_Isset": 123,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125,
+      "Stmt_Unset": 105,
+      "func:strtolower": 102
+    }
+  }
+}

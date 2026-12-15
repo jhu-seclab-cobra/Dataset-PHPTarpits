@@ -1,0 +1,49 @@
+{
+  "name": "patterns/168_referenced_element_in_array_unpacking",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "trim@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:11"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:9"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "ArrayItem[unpack]",
+    "repositories": 8,
+    "repositories_percent": 6.2,
+    "occurrences": 35,
+    "snapshots": 18,
+    "defining_constructs": {
+      "ArrayItem[byRef]": 52,
+      "ArrayItem[unpack]": 8,
+      "Expr_Array": 123,
+      "Expr_FuncCall": 129,
+      "Scalar_Int": 129,
+      "func:trim": 105
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "patterns/163_argument_unpacking_into_reference_parameter",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "trim@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "setcaption@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:18",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:16"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:18"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Arg[unpack]",
+    "repositories": 20,
+    "repositories_percent": 15.4,
+    "occurrences": 501,
+    "snapshots": 34,
+    "defining_constructs": {
+      "Arg[unpack]": 20,
+      "ArrayItem[byRef]": 52,
+      "Expr_Array": 123,
+      "Expr_FuncCall": 129,
+      "Param[byRef]": 92,
+      "Stmt_Foreach": 118,
+      "Stmt_Function": 112,
+      "func:trim": 105
+    }
+  }
+}

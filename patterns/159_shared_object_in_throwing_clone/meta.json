@@ -1,0 +1,90 @@
+{
+  "name": "patterns/159_shared_object_in_throwing_clone",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "strlen@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:18",
+      "callee": "exception::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:24",
+      "callee": "report::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:26",
+      "callee": "copylog::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:28",
+      "callee": "clone@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:28",
+      "callee": "report::__clone@main.php:13"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:30",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:30",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:33",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:23",
+      "sink": "main.php:33"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:23",
+      "sink": "main.php:30"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "magic:__clone",
+    "repositories": 24,
+    "repositories_percent": 18.5,
+    "occurrences": 228,
+    "snapshots": 83,
+    "defining_constructs": {
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_BinaryOp_Greater": 120,
+      "Expr_Clone": 52,
+      "Expr_FuncCall": 129,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Expr_Throw": 82,
+      "Scalar_Int": 129,
+      "Stmt_Catch": 91,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_If": 129,
+      "Stmt_Property": 102,
+      "Stmt_TryCatch": 91,
+      "func:htmlspecialchars": 96,
+      "func:strlen": 108,
+      "magic:__clone": 24
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "patterns/165_generator_updates_reference_after_yield",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "renderlabels@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:18",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:11",
+      "sink": "main.php:18"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:11",
+      "sink": "main.php:15"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_Yield",
+    "repositories": 12,
+    "repositories_percent": 9.2,
+    "occurrences": 463,
+    "snapshots": 22,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "Expr_Yield": 12,
+      "Param[byRef]": 92,
+      "Stmt_Foreach": 118,
+      "Stmt_Function": 112,
+      "func:htmlspecialchars": 96
+    }
+  }
+}

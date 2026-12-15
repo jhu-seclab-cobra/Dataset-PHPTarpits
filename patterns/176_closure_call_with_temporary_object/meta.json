@@ -1,0 +1,90 @@
+{
+  "name": "patterns/176_closure_call_with_temporary_object",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "channel::__construct@main.php:7"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:23",
+      "callee": "channel::__construct@main.php:7"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:24",
+      "callee": "channel::formatter@main.php:12"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:26",
+      "callee": "closure::call@Builtin[Core]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:26",
+      "callee": "{closure}@main.php:14"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:26",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:28",
+      "callee": "{closure}@main.php:14"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:28",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:20",
+      "sink": "main.php:26"
+    },
+    {
+      "type": 79,
+      "source": "main.php:21",
+      "sink": "main.php:26"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:20",
+      "sink": "main.php:28"
+    },
+    {
+      "type": 79,
+      "source": "main.php:21",
+      "sink": "main.php:28"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_Closure",
+    "repositories": 70,
+    "repositories_percent": 53.8,
+    "occurrences": 9404,
+    "snapshots": 182,
+    "defining_constructs": {
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "Expr_FuncCall[callee=Expr_Variable]": 72,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125,
+      "magic:__construct": 97
+    }
+  }
+}

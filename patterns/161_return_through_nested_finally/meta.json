@@ -1,0 +1,82 @@
+{
+  "name": "patterns/161_return_through_nested_finally",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "implode@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "page::heading@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "array_pop@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:31",
+      "callee": "page::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:33",
+      "callee": "page::preview@main.php:13"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:33",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:35",
+      "callee": "page::heading@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:35",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:30",
+      "sink": "main.php:33"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:30",
+      "sink": "main.php:35"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Finally",
+    "repositories": 20,
+    "repositories_percent": 15.4,
+    "occurrences": 234,
+    "snapshots": 31,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Finally": 20,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125,
+      "Stmt_TryCatch": 91,
+      "func:array_pop": 76,
+      "func:implode": 94
+    }
+  }
+}

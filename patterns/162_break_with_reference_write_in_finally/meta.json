@@ -1,0 +1,68 @@
+{
+  "name": "patterns/162_break_with_reference_write_in_finally",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "strlen@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:21",
+      "callee": "importlabels@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:23",
+      "callee": "count@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:23",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:25",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:19",
+      "sink": "main.php:25"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:19",
+      "sink": "main.php:23"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Finally",
+    "repositories": 20,
+    "repositories_percent": 15.4,
+    "occurrences": 234,
+    "snapshots": 31,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_BinaryOp_Greater": 120,
+      "Expr_FuncCall": 129,
+      "Param[byRef]": 92,
+      "Scalar_Int": 129,
+      "Stmt_Break": 110,
+      "Stmt_Finally": 20,
+      "Stmt_Foreach": 118,
+      "Stmt_Function": 112,
+      "Stmt_If": 129,
+      "Stmt_Return": 125,
+      "Stmt_TryCatch": 91,
+      "func:count": 111,
+      "func:strlen": 108
+    }
+  }
+}
