@@ -2,7 +2,7 @@
 
 > A tarpit is a code pattern that traps static analyzers, after [Testability Tarpits](https://github.com/enferas/TestabilityTarpits) (Al Kassar et al., NDSS 2022).
 
-Labeled PHP taint-analysis benchmark: 322 cases covering every non-structural PHP 8 AST node type.
+Labeled PHP taint-analysis benchmark: 340 cases covering every non-structural PHP 8 AST node type.
 
 ## Install
 
@@ -37,11 +37,11 @@ Each case directory holds its PHP files (usually `main.php` and any files it inc
 | Directory | Organized by | Cases | True positives | False positives | Call edges |
 |---|---|---|---|---|---|
 | `extends/` | [PHP-Parser](https://github.com/nikic/PHP-Parser) node type (`Expr_*`, `Stmt_*`, `Scalar_*`) | 163 | 665 | 645 | 1,757 |
-| `patterns/` | analysis challenge: 96 from [TestabilityTarpits](https://github.com/enferas/TestabilityTarpits), 63 added here | 159 | 181 | 367 | 734 |
-| Total | | 322 | 846 | 1,012 | 2,491 |
+| `patterns/` | analysis challenge: 96 from [TestabilityTarpits](https://github.com/enferas/TestabilityTarpits), 81 added here | 177 | 201 | 385 | 849 |
+| Total | | 340 | 866 | 1,030 | 2,606 |
 
 - `extends/` covers all 142 non-structural AST node types of PHP 8+. A node type with several variants has one subdirectory per variant, e.g. `extends/Expr_FuncCall/str_callee`.
-- `patterns/` keeps the 96 PHP patterns of TestabilityTarpits (`patterns/01_` to `patterns/95_`), corrected to PHP 8 syntax and labeled, e.g. `patterns/02_global_variables`. Changes are listed in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). This repository adds 63 cases of its own, `patterns/96_return_array_argument_through_two_calls` to `patterns/158_fpassthru_after_fputcsv`, in the same layout.
+- `patterns/` keeps the 96 PHP patterns of TestabilityTarpits (`patterns/01_` to `patterns/95_`), corrected to PHP 8 syntax and labeled, e.g. `patterns/02_global_variables`. Changes are listed in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). This repository adds 81 cases of its own, `patterns/96_return_array_argument_through_two_calls` to `patterns/176_closure_call_with_temporary_object`, in the same layout.
 
 ## Format
 
@@ -70,13 +70,13 @@ Each case directory holds its PHP files (usually `main.php` and any files it inc
 
 | Repositories containing the case's rarest construct | Cases | True positives | False positives |
 |---|---|---|---|
-| ≥ 50% | 201 | 568 | 596 |
-| 10–50% | 99 | 231 | 374 |
-| above 0, below 10% | 18 | 34 | 32 |
+| ≥ 50% | 206 | 575 | 601 |
+| 10–50% | 106 | 238 | 381 |
+| above 0, below 10% | 24 | 40 | 38 |
 | 0 | 4 | 13 | 10 |
-| Total | 322 | 846 | 1,012 |
+| Total | 340 | 866 | 1,030 |
 
-Weighting each true positive by its case's share gives 502.7 of 846.
+Weighting each true positive by its case's share gives 509.3 of 866.
 
 Cases found in fewer than 10% of the repositories (repositories of 130):
 
