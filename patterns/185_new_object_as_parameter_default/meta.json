@@ -1,0 +1,77 @@
+{
+  "name": "patterns/185_new_object_as_parameter_default",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "menu::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "addlink@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "addlink@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "addlink@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "implode@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:21",
+      "callee": "implode@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:21",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:14",
+      "sink": "main.php:19"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:14",
+      "sink": "main.php:21"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:implode",
+    "repositories": 94,
+    "repositories_percent": 72.3,
+    "occurrences": 15443,
+    "snapshots": 218,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_FuncCall": 129,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Stmt_Class": 104,
+      "Stmt_Function": 112,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125,
+      "func:implode": 94
+    }
+  }
+}

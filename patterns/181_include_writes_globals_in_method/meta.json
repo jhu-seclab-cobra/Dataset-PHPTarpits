@@ -1,0 +1,66 @@
+{
+  "name": "patterns/181_include_writes_globals_in_method",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "__file__@page.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "searchpanel::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "searchpanel::load@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:18",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:13",
+      "sink": "main.php:18"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:13",
+      "sink": "main.php:16"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_Include[type=include]",
+    "repositories": 101,
+    "repositories_percent": 77.7,
+    "occurrences": 12474,
+    "snapshots": 226,
+    "defining_constructs": {
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Return": 125
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "patterns/189_strict_types_in_calling_file",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "require@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "__file__@preview.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "ctype_digit@Builtin[ctype]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "strlen@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "pagename@main.php:7"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:21",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:23",
+      "callee": "previewname@preview.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:23",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "preview.php:6",
+      "callee": "pagename@main.php:7"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:12",
+      "sink": "main.php:21"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:12",
+      "sink": "main.php:23"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "UnionType",
+    "repositories": 14,
+    "repositories_percent": 10.8,
+    "occurrences": 940,
+    "snapshots": 33,
+    "defining_constructs": {
+      "DeclareItem": 23,
+      "Expr_BinaryOp_BooleanAnd": 118,
+      "Expr_BinaryOp_Identical": 111,
+      "Expr_BinaryOp_SmallerOrEqual": 102,
+      "Expr_FuncCall": 129,
+      "Expr_Include": 124,
+      "Expr_Include[type=require]": 88,
+      "Expr_Ternary": 111,
+      "Scalar_Int": 129,
+      "Stmt_Catch": 91,
+      "Stmt_Declare": 23,
+      "Stmt_Function": 112,
+      "Stmt_Return": 125,
+      "Stmt_TryCatch": 91,
+      "UnionType": 14,
+      "func:ctype_digit": 46,
+      "func:strlen": 108
+    }
+  }
+}

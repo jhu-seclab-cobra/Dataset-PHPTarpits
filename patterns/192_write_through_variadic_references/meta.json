@@ -1,0 +1,49 @@
+{
+  "name": "patterns/192_write_through_variadic_references",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "readrow@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:10",
+      "sink": "main.php:15"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:10",
+      "sink": "main.php:17"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Param[variadic]",
+    "repositories": 18,
+    "repositories_percent": 13.8,
+    "occurrences": 432,
+    "snapshots": 32,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_FuncCall": 129,
+      "Param[byRef]": 92,
+      "Param[variadic]": 18,
+      "Stmt_Foreach": 118,
+      "Stmt_Function": 112
+    }
+  }
+}

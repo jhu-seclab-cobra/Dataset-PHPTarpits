@@ -1,0 +1,64 @@
+{
+  "name": "patterns/188_function_call_in_static_initializer",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "trim@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "reporttitle@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "reporttitle@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:9",
+      "sink": "main.php:13"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:9",
+      "sink": "main.php:11"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Static",
+    "repositories": 72,
+    "repositories_percent": 55.4,
+    "occurrences": 3104,
+    "snapshots": 183,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "Stmt_Function": 112,
+      "Stmt_Return": 125,
+      "Stmt_Static": 72,
+      "func:htmlspecialchars": 96,
+      "func:trim": 105
+    }
+  }
+}

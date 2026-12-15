@@ -1,0 +1,60 @@
+{
+  "name": "patterns/187_property_name_in_get_hook",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "article::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "article::$title::get@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "article::$section::get@main.php:12"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:16",
+      "sink": "main.php:20"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:16",
+      "sink": "main.php:22"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "PropertyHook",
+    "repositories": 0,
+    "repositories_percent": 0.0,
+    "occurrences": 0,
+    "snapshots": 0,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "PropertyHook": 0,
+      "Scalar_MagicConst_Property": 0,
+      "Stmt_Class": 104,
+      "Stmt_Property": 102
+    }
+  }
+}

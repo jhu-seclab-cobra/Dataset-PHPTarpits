@@ -1,0 +1,86 @@
+{
+  "name": "patterns/191_iterator_current_in_foreach",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "isset@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:40",
+      "callee": "catalogue::__construct@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:41",
+      "callee": "catalogue::rewind@main.php:13"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:41",
+      "callee": "catalogue::valid@main.php:18"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:41",
+      "callee": "catalogue::current@main.php:23"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:41",
+      "callee": "catalogue::key@main.php:28"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:41",
+      "callee": "catalogue::next@main.php:33"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:43",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:45",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:39",
+      "sink": "main.php:45"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:39",
+      "sink": "main.php:43"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_PreInc",
+    "repositories": 76,
+    "repositories_percent": 58.5,
+    "occurrences": 10009,
+    "snapshots": 194,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_BinaryOp_Plus": 116,
+      "Expr_Isset": 123,
+      "Expr_New": 120,
+      "Expr_PreInc": 76,
+      "Expr_PropertyFetch": 112,
+      "Scalar_Int": 129,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Foreach": 118,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125,
+      "magic:__construct": 97
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "patterns/178_countable_populates_array_property",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "explode@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "count@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:21",
+      "callee": "importrow::__construct@main.php:8"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:23",
+      "callee": "count@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:23",
+      "callee": "importrow::count@main.php:13"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:23",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:25",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:20",
+      "sink": "main.php:25"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:20",
+      "sink": "main.php:23"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "magic:__construct",
+    "repositories": 97,
+    "repositories_percent": 74.6,
+    "occurrences": 14786,
+    "snapshots": 218,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Scalar_Int": 129,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125,
+      "func:count": 111,
+      "func:explode": 106,
+      "magic:__construct": 97
+    }
+  }
+}

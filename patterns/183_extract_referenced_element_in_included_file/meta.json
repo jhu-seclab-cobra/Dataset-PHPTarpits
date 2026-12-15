@@ -1,0 +1,62 @@
+{
+  "name": "patterns/183_extract_referenced_element_in_included_file",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "__file__@layout.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "layout.php:4",
+      "callee": "extract@Builtin[standard]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:12"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:10"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:extract",
+    "repositories": 50,
+    "repositories_percent": 38.5,
+    "occurrences": 1844,
+    "snapshots": 85,
+    "defining_constructs": {
+      "ArrayItem[byRef]": 52,
+      "Expr_Array": 123,
+      "Expr_BinaryOp_NotIdentical": 108,
+      "Expr_ConstFetch": 128,
+      "Expr_FuncCall": 129,
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101,
+      "Stmt_If": 129,
+      "func:extract": 50
+    }
+  }
+}

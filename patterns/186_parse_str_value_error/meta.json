@@ -1,0 +1,54 @@
+{
+  "name": "patterns/186_parse_str_value_error",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "parse_str@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "count@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:10"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:7"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:parse_str",
+    "repositories": 55,
+    "repositories_percent": 42.3,
+    "occurrences": 373,
+    "snapshots": 161,
+    "defining_constructs": {
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "Stmt_Catch": 91,
+      "Stmt_TryCatch": 91,
+      "func:count": 111,
+      "func:parse_str": 55
+    }
+  }
+}
