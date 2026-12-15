@@ -1,0 +1,52 @@
+{
+  "name": "patterns/125_include_writes_referenced_array_element",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "__file__@header.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "header.php:5",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "header.php:7",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "header.php:5"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "header.php:7"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_AssignRef",
+    "repositories": 74,
+    "repositories_percent": 56.9,
+    "occurrences": 5734,
+    "snapshots": 188,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_AssignRef": 74,
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101
+    }
+  }
+}

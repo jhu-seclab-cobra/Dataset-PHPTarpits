@@ -1,0 +1,74 @@
+{
+  "name": "patterns/132_closure_captures_static_variable_by_reference",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "trim@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "array_walk@Builtin[standard]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:9",
+      "callee": "$append@main.php:6"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "collecttags@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "collecttags@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:13",
+      "sink": "main.php:19"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:13",
+      "sink": "main.php:17"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "ClosureUse[byRef]",
+    "repositories": 32,
+    "repositories_percent": 24.6,
+    "occurrences": 389,
+    "snapshots": 48,
+    "defining_constructs": {
+      "ClosureUse": 54,
+      "ClosureUse[byRef]": 32,
+      "Expr_Array": 123,
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "Scalar_Int": 129,
+      "Stmt_Function": 112,
+      "Stmt_Return": 125,
+      "Stmt_Static": 72,
+      "func:array_walk": 40,
+      "func:trim": 105
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "patterns/131_static_array_per_closure",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "makesection@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "makesection@main.php:3"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:17",
+      "callee": "{closure}@main.php:5"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:19",
+      "callee": "{closure}@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:21",
+      "callee": "{closure}@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:21",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:14",
+      "sink": "main.php:21"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:14",
+      "sink": "main.php:19"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "NullableType",
+    "repositories": 29,
+    "repositories_percent": 22.3,
+    "occurrences": 7806,
+    "snapshots": 112,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_BinaryOp_NotIdentical": 108,
+      "Expr_Closure": 70,
+      "Expr_ConstFetch": 128,
+      "Expr_FuncCall": 129,
+      "Expr_FuncCall[callee=Expr_Variable]": 72,
+      "NullableType": 29,
+      "Stmt_Function": 112,
+      "Stmt_If": 129,
+      "Stmt_Return": 125,
+      "Stmt_Static": 72
+    }
+  }
+}

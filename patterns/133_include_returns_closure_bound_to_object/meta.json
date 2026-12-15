@@ -1,0 +1,64 @@
+{
+  "name": "patterns/133_include_returns_closure_bound_to_object",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "__file__@title.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "page::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "page::renderer@main.php:7"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:18",
+      "callee": "{closure}@title.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:18",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:13",
+      "sink": "main.php:18"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "Expr_Closure",
+    "repositories": 70,
+    "repositories_percent": 53.8,
+    "occurrences": 9404,
+    "snapshots": 182,
+    "defining_constructs": {
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "Expr_FuncCall[callee=Expr_Variable]": 72,
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "patterns/138_preg_replace_callback_return_value",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "preg_replace_callback@Builtin[pcre]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:8",
+      "callee": "$replace@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "render@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:11",
+      "sink": "main.php:13"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "ClosureUse",
+    "repositories": 54,
+    "repositories_percent": 41.5,
+    "occurrences": 3214,
+    "snapshots": 87,
+    "defining_constructs": {
+      "ClosureUse": 54,
+      "Expr_Array": 123,
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "Scalar_Int": 129,
+      "Stmt_Function": 112,
+      "Stmt_Return": 125,
+      "func:preg_replace_callback": 65
+    }
+  }
+}

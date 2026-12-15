@@ -1,0 +1,68 @@
+{
+  "name": "patterns/140_ob_get_clean_returns_original_text",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "ob_start@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "ob_get_clean@Builtin[standard]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:12",
+      "callee": "escapetext@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:11"
+    },
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:14"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:ob_get_clean",
+    "repositories": 58,
+    "repositories_percent": 44.6,
+    "occurrences": 757,
+    "snapshots": 108,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "Stmt_Function": 112,
+      "Stmt_Return": 125,
+      "func:htmlspecialchars": 96,
+      "func:ob_get_clean": 58,
+      "func:ob_start": 81
+    }
+  }
+}

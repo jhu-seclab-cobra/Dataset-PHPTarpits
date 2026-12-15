@@ -1,0 +1,46 @@
+{
+  "name": "patterns/129_inherited_method_static_variable",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "page::title@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "page::title@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:19",
+      "sink": "main.php:22"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "NullableType",
+    "repositories": 29,
+    "repositories_percent": 22.3,
+    "occurrences": 7806,
+    "snapshots": 112,
+    "defining_constructs": {
+      "Expr_BinaryOp_NotIdentical": 108,
+      "Expr_ConstFetch": 128,
+      "Expr_StaticCall": 98,
+      "NullableType": 29,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_If": 129,
+      "Stmt_Return": 125,
+      "Stmt_Static": 72
+    }
+  }
+}

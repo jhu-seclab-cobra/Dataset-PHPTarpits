@@ -1,0 +1,69 @@
+{
+  "name": "patterns/134_nested_includes_in_closure",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "__file__@layout.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "$render@main.php:4"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "layout.php:4",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "layout.php:5",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "layout.php:5",
+      "callee": "__file__@row.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "row.php:4",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "row.php:4"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "layout.php:4"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_Closure",
+    "repositories": 70,
+    "repositories_percent": 53.8,
+    "occurrences": 9404,
+    "snapshots": 182,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "Expr_FuncCall[callee=Expr_Variable]": 72,
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101
+    }
+  }
+}

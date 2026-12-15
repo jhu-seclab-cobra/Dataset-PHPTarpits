@@ -1,0 +1,50 @@
+{
+  "name": "patterns/135_variable_variables_hold_objects",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "panel::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:14"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:16"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_Variable[name=Expr]",
+    "repositories": 67,
+    "repositories_percent": 51.5,
+    "occurrences": 2340,
+    "snapshots": 126,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Expr_Variable[name=Expr]": 67,
+      "Stmt_Class": 104,
+      "Stmt_Foreach": 118,
+      "Stmt_Property": 102
+    }
+  }
+}

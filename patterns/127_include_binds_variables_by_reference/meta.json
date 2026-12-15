@@ -1,0 +1,42 @@
+{
+  "name": "patterns/127_include_binds_variables_by_reference",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:4",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:4",
+      "callee": "__file__@layout.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:9"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "Expr_AssignRef",
+    "repositories": 74,
+    "repositories_percent": 56.9,
+    "occurrences": 5734,
+    "snapshots": 188,
+    "defining_constructs": {
+      "Expr_AssignRef": 74,
+      "Expr_BinaryOp_NotIdentical": 108,
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101,
+      "Stmt_If": 129
+    }
+  }
+}

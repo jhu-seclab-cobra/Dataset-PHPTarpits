@@ -1,0 +1,65 @@
+{
+  "name": "patterns/137_preg_replace_callback_match_argument",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "preg_replace_callback@Builtin[pcre]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:12",
+      "callee": "$redact@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:17"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:14"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "ClosureUse[byRef]",
+    "repositories": 32,
+    "repositories_percent": 24.6,
+    "occurrences": 389,
+    "snapshots": 48,
+    "defining_constructs": {
+      "ClosureUse": 54,
+      "ClosureUse[byRef]": 32,
+      "Expr_Array": 123,
+      "Expr_BinaryOp_NotIdentical": 108,
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "Scalar_Int": 129,
+      "Stmt_Foreach": 118,
+      "Stmt_If": 129,
+      "Stmt_Return": 125,
+      "func:htmlspecialchars": 96,
+      "func:preg_replace_callback": 65
+    }
+  }
+}

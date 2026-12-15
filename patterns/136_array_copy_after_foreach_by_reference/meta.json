@@ -1,0 +1,51 @@
+{
+  "name": "patterns/136_array_copy_after_foreach_by_reference",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "trim@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:14"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:12"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Foreach[byRef]",
+    "repositories": 65,
+    "repositories_percent": 50.0,
+    "occurrences": 2317,
+    "snapshots": 183,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_AssignOp_Concat": 113,
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "Scalar_Int": 129,
+      "Stmt_Foreach": 118,
+      "Stmt_Foreach[byRef]": 65,
+      "func:trim": 105
+    }
+  }
+}

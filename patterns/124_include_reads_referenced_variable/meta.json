@@ -1,0 +1,52 @@
+{
+  "name": "patterns/124_include_reads_referenced_variable",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "__file__@search.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "search.php:5",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "search.php:7",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "search.php:7"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "search.php:5"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_AssignRef",
+    "repositories": 74,
+    "repositories_percent": 56.9,
+    "occurrences": 5734,
+    "snapshots": 188,
+    "defining_constructs": {
+      "Expr_AssignRef": 74,
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "patterns/126_unset_foreach_reference_before_include",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "trim@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "unset@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "include@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "__file__@menu.php"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "menu.php:5",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "menu.php:7",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "menu.php:7"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "menu.php:5"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Foreach[byRef]",
+    "repositories": 65,
+    "repositories_percent": 50.0,
+    "occurrences": 2317,
+    "snapshots": 183,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_FuncCall": 129,
+      "Expr_Include": 124,
+      "Expr_Include[type=include]": 101,
+      "Scalar_Int": 129,
+      "Stmt_Foreach": 118,
+      "Stmt_Foreach[byRef]": 65,
+      "Stmt_Unset": 105,
+      "func:trim": 105
+    }
+  }
+}
