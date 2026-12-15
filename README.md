@@ -2,7 +2,7 @@
 
 > A tarpit is a code pattern that traps static analyzers, after [Testability Tarpits](https://github.com/enferas/TestabilityTarpits) (Al Kassar et al., NDSS 2022).
 
-Labeled PHP taint-analysis benchmark: 340 cases covering every non-structural PHP 8 AST node type.
+Labeled PHP taint-analysis benchmark: 356 cases covering every non-structural PHP 8 AST node type.
 
 ## Install
 
@@ -37,11 +37,11 @@ Each case directory holds its PHP files (usually `main.php` and any files it inc
 | Directory | Organized by | Cases | True positives | False positives | Call edges |
 |---|---|---|---|---|---|
 | `extends/` | [PHP-Parser](https://github.com/nikic/PHP-Parser) node type (`Expr_*`, `Stmt_*`, `Scalar_*`) | 163 | 665 | 645 | 1,757 |
-| `patterns/` | analysis challenge: 96 from [TestabilityTarpits](https://github.com/enferas/TestabilityTarpits), 81 added here | 177 | 201 | 385 | 849 |
-| Total | | 340 | 866 | 1,030 | 2,606 |
+| `patterns/` | analysis challenge: 96 from [TestabilityTarpits](https://github.com/enferas/TestabilityTarpits), 97 added here | 193 | 217 | 401 | 936 |
+| Total | | 356 | 882 | 1,046 | 2,693 |
 
 - `extends/` covers all 142 non-structural AST node types of PHP 8+. A node type with several variants has one subdirectory per variant, e.g. `extends/Expr_FuncCall/str_callee`.
-- `patterns/` keeps the 96 PHP patterns of TestabilityTarpits (`patterns/01_` to `patterns/95_`), corrected to PHP 8 syntax and labeled, e.g. `patterns/02_global_variables`. Changes are listed in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). This repository adds 81 cases of its own, `patterns/96_return_array_argument_through_two_calls` to `patterns/176_closure_call_with_temporary_object`, in the same layout.
+- `patterns/` keeps the 96 PHP patterns of TestabilityTarpits (`patterns/01_` to `patterns/95_`), corrected to PHP 8 syntax and labeled, e.g. `patterns/02_global_variables`. Changes are listed in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). This repository adds 97 cases of its own, `patterns/96_return_array_argument_through_two_calls` to `patterns/192_write_through_variadic_references`, in the same layout.
 
 ## Format
 
@@ -70,19 +70,19 @@ Each case directory holds its PHP files (usually `main.php` and any files it inc
 
 | Repositories containing the case's rarest construct | Cases | True positives | False positives |
 |---|---|---|---|
-| ≥ 50% | 206 | 575 | 601 |
-| 10–50% | 106 | 238 | 381 |
-| above 0, below 10% | 24 | 40 | 38 |
-| 0 | 4 | 13 | 10 |
-| Total | 340 | 866 | 1,030 |
+| ≥ 50% | 212 | 581 | 607 |
+| 10–50% | 114 | 246 | 389 |
+| above 0, below 10% | 25 | 41 | 39 |
+| 0 | 5 | 14 | 11 |
+| Total | 356 | 882 | 1,046 |
 
-Weighting each true positive by its case's share gives 509.3 of 866.
+Weighting each true positive by its case's share gives 515.9 of 882.
 
 Cases found in fewer than 10% of the repositories (repositories of 130):
 
 | Repositories | Cases (rarest construct) |
 |---|---|
-| 0 | `Expr_AssignOp_Pow`, `Expr_FuncCall/str_callee` (`Expr_FuncCall[callee=Scalar_String]`), `Stmt_HaltCompiler`, `patterns/19_closures` (`Expr_FuncCall[callee=Expr_FuncCall]`) |
+| 0 | `Expr_AssignOp_Pow`, `Expr_FuncCall/str_callee` (`Expr_FuncCall[callee=Scalar_String]`), `Stmt_HaltCompiler`, `patterns/19_closures` (`Expr_FuncCall[callee=Expr_FuncCall]`), `patterns/187_property_name_in_get_hook` (`PropertyHook`) |
 | 1 | `Scalar_MagicConst_Trait`, `patterns/77_object_callable` (`Expr_FuncCall[callee=Expr_Array]`) |
 | 3 | `Expr_YieldFrom`, `Stmt_Enum`, `Stmt_EnumCase`, `Stmt_GroupUse` |
 | 4–8 | `Expr_NullsafePropertyFetch`, `Expr_Match`, `Expr_NullsafeMethodCall`, `patterns/67_odbc` (`func:odbc_connect`), `Stmt_Goto`, `Stmt_Label`, `patterns/55_goto` (`Stmt_Label`) |
