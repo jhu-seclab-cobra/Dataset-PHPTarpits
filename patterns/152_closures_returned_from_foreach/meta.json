@@ -1,0 +1,67 @@
+{
+  "name": "patterns/152_closures_returned_from_foreach",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "trim@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "sectionlabels@main.php:3"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:17",
+      "callee": "{closure}@main.php:7"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:19",
+      "callee": "{closure}@main.php:7"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:14",
+      "sink": "main.php:17"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:14",
+      "sink": "main.php:19"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_FuncCall[callee=Expr_ArrayDimFetch]",
+    "repositories": 38,
+    "repositories_percent": 29.2,
+    "occurrences": 361,
+    "snapshots": 56,
+    "defining_constructs": {
+      "ClosureUse": 54,
+      "Expr_Array": 123,
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "Expr_FuncCall[callee=Expr_ArrayDimFetch]": 38,
+      "Stmt_Foreach": 118,
+      "Stmt_Function": 112,
+      "Stmt_Return": 125,
+      "func:trim": 105
+    }
+  }
+}

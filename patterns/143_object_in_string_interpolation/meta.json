@@ -1,0 +1,54 @@
+{
+  "name": "patterns/143_object_in_string_interpolation",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "label::__construct@main.php:7"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:21",
+      "callee": "label::__tostring@main.php:12"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:21",
+      "callee": "print@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:18",
+      "sink": "main.php:21"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "magic:__tostring",
+    "repositories": 54,
+    "repositories_percent": 41.5,
+    "occurrences": 662,
+    "snapshots": 148,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "Expr_New": 120,
+      "Expr_Print": 65,
+      "Expr_PropertyFetch": 112,
+      "Scalar_InterpolatedString": 118,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125,
+      "func:htmlspecialchars": 96,
+      "magic:__construct": 97,
+      "magic:__tostring": 54
+    }
+  }
+}

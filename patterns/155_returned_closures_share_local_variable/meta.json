@@ -1,0 +1,57 @@
+{
+  "name": "patterns/155_returned_closures_share_local_variable",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:10",
+      "callee": "implode@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "noticeboard@main.php:3"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:17",
+      "callee": "{closure}@main.php:6"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:19",
+      "callee": "{closure}@main.php:9"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:15",
+      "sink": "main.php:19"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "ClosureUse[byRef]",
+    "repositories": 32,
+    "repositories_percent": 24.6,
+    "occurrences": 389,
+    "snapshots": 48,
+    "defining_constructs": {
+      "ClosureUse": 54,
+      "ClosureUse[byRef]": 32,
+      "Expr_Array": 123,
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "Expr_FuncCall[callee=Expr_Variable]": 72,
+      "Expr_List": 96,
+      "Stmt_Function": 112,
+      "Stmt_Return": 125,
+      "func:implode": 94
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "patterns/148_class_exists_with_throwing_autoloader",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "spl_autoload_register@Builtin[SPL]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "exception::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "ucfirst@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "class_exists@Builtin[Core]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:14",
+      "callee": "{closure}@main.php:7"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:11",
+      "sink": "main.php:20"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:11",
+      "sink": "main.php:16"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:spl_autoload_register",
+    "repositories": 49,
+    "repositories_percent": 37.7,
+    "occurrences": 187,
+    "snapshots": 90,
+    "defining_constructs": {
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "Expr_New": 120,
+      "Expr_Throw": 82,
+      "Stmt_Catch": 91,
+      "Stmt_Class": 104,
+      "Stmt_If": 129,
+      "Stmt_TryCatch": 91,
+      "func:class_exists": 73,
+      "func:htmlspecialchars": 96,
+      "func:spl_autoload_register": 49,
+      "func:ucfirst": 71
+    }
+  }
+}

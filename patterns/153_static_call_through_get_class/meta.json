@@ -1,0 +1,87 @@
+{
+  "name": "patterns/153_static_call_through_get_class",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "get_class@Builtin[Core]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:8",
+      "callee": "view::heading@main.php:11"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:8",
+      "callee": "preview::heading@main.php:20"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:23",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:28",
+      "callee": "view::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:29",
+      "callee": "view::show@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:30",
+      "callee": "preview::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:31",
+      "callee": "view::show@main.php:5"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:27",
+      "sink": "main.php:23"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:27",
+      "sink": "main.php:14"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_StaticCall[class=Expr]",
+    "repositories": 33,
+    "repositories_percent": 25.4,
+    "occurrences": 1554,
+    "snapshots": 60,
+    "defining_constructs": {
+      "Expr_FuncCall": 129,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Expr_StaticCall": 98,
+      "Expr_StaticCall[class=Expr]": 33,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "func:get_class": 70,
+      "func:htmlspecialchars": 96
+    }
+  }
+}

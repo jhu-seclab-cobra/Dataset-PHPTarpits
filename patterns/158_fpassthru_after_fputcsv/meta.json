@@ -1,0 +1,54 @@
+{
+  "name": "patterns/158_fpassthru_after_fputcsv",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:4",
+      "callee": "fopen@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "fputcsv@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:6",
+      "callee": "rewind@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "fpassthru@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "fclose@Builtin[standard]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:8"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "func:fpassthru",
+    "repositories": 25,
+    "repositories_percent": 19.2,
+    "occurrences": 78,
+    "snapshots": 45,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_FuncCall": 129,
+      "func:fclose": 94,
+      "func:fopen": 95,
+      "func:fpassthru": 25,
+      "func:fputcsv": 25,
+      "func:rewind": 35
+    }
+  }
+}

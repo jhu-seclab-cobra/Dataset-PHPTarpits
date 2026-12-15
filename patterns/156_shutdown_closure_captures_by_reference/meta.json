@@ -1,0 +1,55 @@
+{
+  "name": "patterns/156_shutdown_closure_captures_by_reference",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "register_shutdown_function@Builtin[standard]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:5",
+      "callee": "{closure}@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "trim@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    }
+  ],
+  "true_positives": [],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:3",
+      "sink": "main.php:7"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "ClosureUse[byRef]",
+    "repositories": 32,
+    "repositories_percent": 24.6,
+    "occurrences": 389,
+    "snapshots": 48,
+    "defining_constructs": {
+      "ClosureUse": 54,
+      "ClosureUse[byRef]": 32,
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_Closure": 70,
+      "Expr_FuncCall": 129,
+      "func:htmlspecialchars": 96,
+      "func:register_shutdown_function": 48,
+      "func:trim": 105
+    }
+  }
+}

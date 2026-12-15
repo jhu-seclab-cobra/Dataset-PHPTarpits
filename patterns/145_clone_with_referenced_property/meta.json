@@ -1,0 +1,54 @@
+{
+  "name": "patterns/145_clone_with_referenced_property",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "badge::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "clone@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:9",
+      "sink": "main.php:17"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:9",
+      "sink": "main.php:19"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "Expr_Clone",
+    "repositories": 52,
+    "repositories_percent": 40,
+    "occurrences": 1682,
+    "snapshots": 105,
+    "defining_constructs": {
+      "Expr_AssignRef": 74,
+      "Expr_Clone": 52,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Stmt_Class": 104,
+      "Stmt_Property": 102
+    }
+  }
+}

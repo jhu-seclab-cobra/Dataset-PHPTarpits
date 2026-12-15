@@ -1,0 +1,62 @@
+{
+  "name": "patterns/144_foreach_by_reference_in_array_parameter",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "prefixlabels@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:16",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:18",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:20",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:11",
+      "sink": "main.php:18"
+    },
+    {
+      "type": 79,
+      "source": "main.php:11",
+      "sink": "main.php:20"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:11",
+      "sink": "main.php:16"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "ArrayItem[byRef]",
+    "repositories": 52,
+    "repositories_percent": 40,
+    "occurrences": 2188,
+    "snapshots": 103,
+    "defining_constructs": {
+      "ArrayItem[byRef]": 52,
+      "Expr_Array": 123,
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "Scalar_Int": 129,
+      "Stmt_Foreach": 118,
+      "Stmt_Foreach[byRef]": 65,
+      "Stmt_Function": 112,
+      "Stmt_Return": 125
+    }
+  }
+}

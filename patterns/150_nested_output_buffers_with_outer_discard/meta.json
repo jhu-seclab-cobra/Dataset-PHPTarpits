@@ -1,0 +1,74 @@
+{
+  "name": "patterns/150_nested_output_buffers_with_outer_discard",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "ob_start@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:7",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:8",
+      "callee": "ob_end_flush@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "ob_start@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "renderheading@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:14",
+      "callee": "ob_get_length@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:15",
+      "callee": "ob_end_clean@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:11",
+      "sink": "main.php:7"
+    },
+    {
+      "type": 79,
+      "source": "main.php:11",
+      "sink": "main.php:17"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:ob_get_length",
+    "repositories": 24,
+    "repositories_percent": 18.5,
+    "occurrences": 39,
+    "snapshots": 48,
+    "defining_constructs": {
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "Stmt_Function": 112,
+      "func:ob_end_clean": 68,
+      "func:ob_end_flush": 44,
+      "func:ob_get_length": 24,
+      "func:ob_start": 81
+    }
+  }
+}

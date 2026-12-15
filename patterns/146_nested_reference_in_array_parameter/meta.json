@@ -1,0 +1,42 @@
+{
+  "name": "patterns/146_nested_reference_in_array_parameter",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "trim@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "fillform@main.php:3"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:13",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:13"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "ArrayItem[byRef]",
+    "repositories": 52,
+    "repositories_percent": 40,
+    "occurrences": 2188,
+    "snapshots": 103,
+    "defining_constructs": {
+      "ArrayItem[byRef]": 52,
+      "Expr_Array": 123,
+      "Expr_FuncCall": 129,
+      "Stmt_Function": 112,
+      "func:trim": 105
+    }
+  }
+}

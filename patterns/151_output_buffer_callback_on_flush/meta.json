@@ -1,0 +1,54 @@
+{
+  "name": "patterns/151_output_buffer_callback_on_flush",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:5",
+      "callee": "htmlspecialchars@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:9",
+      "callee": "ob_start@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:11",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:12",
+      "callee": "ob_end_flush@Builtin[standard]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:12",
+      "callee": "escapeblock@main.php:3"
+    }
+  ],
+  "true_positives": [],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:8",
+      "sink": "main.php:11"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:ob_end_flush",
+    "repositories": 44,
+    "repositories_percent": 33.8,
+    "occurrences": 150,
+    "snapshots": 142,
+    "defining_constructs": {
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "Stmt_Function": 112,
+      "Stmt_Return": 125,
+      "func:htmlspecialchars": 96,
+      "func:ob_end_flush": 44,
+      "func:ob_start": 81
+    }
+  }
+}
