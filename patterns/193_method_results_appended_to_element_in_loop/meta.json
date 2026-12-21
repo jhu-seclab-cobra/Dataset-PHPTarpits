@@ -1,0 +1,57 @@
+{
+  "name": "patterns/193_method_results_appended_to_element_in_loop",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:17",
+      "callee": "report::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:19",
+      "callee": "report::rows@main.php:5"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:22",
+      "callee": "report::convert@main.php:10"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:25",
+      "callee": "report::convert@main.php:10"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:31",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:16",
+      "sink": "main.php:31"
+    }
+  ],
+  "false_positives": [],
+  "cve_usage": {
+    "rarest_construct": "Stmt_Class",
+    "repositories": 104,
+    "repositories_percent": 80.0,
+    "occurrences": 45228,
+    "snapshots": 227,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_BinaryOp_NotIdentical": 108,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Scalar_Int": 129,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Foreach": 118,
+      "Stmt_If": 129,
+      "Stmt_Return": 125
+    }
+  }
+}

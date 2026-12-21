@@ -1,0 +1,107 @@
+{
+  "name": "patterns/194_callback_named_from_nested_default",
+  "call_edges": [
+    {
+      "type": "STATIC",
+      "callsite": "main.php:18",
+      "callee": "call_user_func@Builtin[standard]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:18",
+      "callee": "is_bool@Builtin[standard]"
+    },
+    {
+      "type": "DYNAMIC",
+      "callsite": "main.php:18",
+      "callee": "is_string@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:26",
+      "callee": "chart::accepts@main.php:16"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:31",
+      "callee": "implode@Builtin[standard]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:36",
+      "callee": "chart::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:37",
+      "callee": "chart::set@main.php:11"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:39",
+      "callee": "chart::describe@main.php:21"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:39",
+      "callee": "echo@Builtin[keyword]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:40",
+      "callee": "chart::__construct@Builtin[Core]"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:41",
+      "callee": "chart::set@main.php:11"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:43",
+      "callee": "chart::describe@main.php:21"
+    },
+    {
+      "type": "STATIC",
+      "callsite": "main.php:43",
+      "callee": "echo@Builtin[keyword]"
+    }
+  ],
+  "true_positives": [
+    {
+      "type": 79,
+      "source": "main.php:35",
+      "sink": "main.php:39"
+    }
+  ],
+  "false_positives": [
+    {
+      "type": 79,
+      "source": "main.php:35",
+      "sink": "main.php:43"
+    }
+  ],
+  "cve_usage": {
+    "rarest_construct": "func:call_user_func",
+    "repositories": 71,
+    "repositories_percent": 54.6,
+    "occurrences": 1271,
+    "snapshots": 128,
+    "defining_constructs": {
+      "Expr_Array": 123,
+      "Expr_BinaryOp_Concat": 128,
+      "Expr_FuncCall": 129,
+      "Expr_MethodCall": 122,
+      "Expr_New": 120,
+      "Expr_PropertyFetch": 112,
+      "Stmt_Class": 104,
+      "Stmt_ClassMethod": 104,
+      "Stmt_Foreach": 118,
+      "Stmt_If": 129,
+      "Stmt_Property": 102,
+      "Stmt_Return": 125,
+      "func:call_user_func": 71,
+      "func:implode": 94
+    }
+  }
+}
