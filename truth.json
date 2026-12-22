@@ -26295,5 +26295,110 @@
         "sink": "main.php:43"
       }
     ]
+  },
+  {
+    "name": "patterns/195_array_key_after_property_getter",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:19",
+        "callee": "formfield::__construct@Builtin[Core]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:20",
+        "callee": "formfield::setoption@main.php:7"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:21",
+        "callee": "formfield::setoption@main.php:7"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:23",
+        "callee": "formfield::getoptions@main.php:12"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:23",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [],
+    "false_positives": [
+      {
+        "type": 79,
+        "source": "main.php:18",
+        "sink": "main.php:23"
+      }
+    ]
+  },
+  {
+    "name": "patterns/196_strip_tags_in_element_text",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:4",
+        "callee": "strip_tags@Builtin[standard]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:6",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [],
+    "false_positives": [
+      {
+        "type": 79,
+        "source": "main.php:3",
+        "sink": "main.php:6"
+      }
+    ]
+  },
+  {
+    "name": "patterns/197_array_push_through_reference_parameter",
+    "call_edges": [
+      {
+        "type": "STATIC",
+        "callsite": "main.php:5",
+        "callee": "array_push@Builtin[standard]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:10",
+        "callee": "addcaption@main.php:3"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:11",
+        "callee": "addcaption@main.php:3"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:13",
+        "callee": "echo@Builtin[keyword]"
+      },
+      {
+        "type": "STATIC",
+        "callsite": "main.php:15",
+        "callee": "echo@Builtin[keyword]"
+      }
+    ],
+    "true_positives": [
+      {
+        "type": 79,
+        "source": "main.php:8",
+        "sink": "main.php:15"
+      }
+    ],
+    "false_positives": [
+      {
+        "type": 79,
+        "source": "main.php:8",
+        "sink": "main.php:13"
+      }
+    ]
   }
 ]
