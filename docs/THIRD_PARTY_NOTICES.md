@@ -21,7 +21,7 @@ Feras Al Kassar, Giulia Clerici, Luca Compagna, Davide Balzarotti, and Fabian Ya
 - Reorganized directory structure with numeric prefixes (`01_static_variables/`, etc.)
 
 **Not from TestabilityTarpits:**
-- `patterns/96_return_array_argument_through_two_calls/` to `patterns/194_callback_named_from_nested_default/` (99 cases) are original to this dataset.
+- `patterns/96_return_array_argument_through_two_calls/` to `patterns/197_array_push_through_reference_parameter/` (102 cases) are original to this dataset.
 
 **License:**
 The TestabilityTarpits repository does not include an explicit license file. The work is published as an academic research artifact accompanying the NDSS 2022 paper listed above. Usage in this dataset is for research and evaluation purposes.

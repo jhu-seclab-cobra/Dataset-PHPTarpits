@@ -64,7 +64,7 @@ PHPCVEs repositories ──(count rarest construct)───▶ construct usage 
 **Data Contracts**
 
 - **With an analyzer evaluator:** the evaluator runs the analyzer on a case directory and compares the pairs it reports with the true positives (recall) and the false positives (precision). The call edges give the expected callee of each callsite. The README shows the comparison.
-- **With the upstream benchmark:** the cases `patterns/01_` to `patterns/95_` derive from its patterns. This dataset adds the ground truth and corrects the syntax for PHP 8; the cases `patterns/96_` to `patterns/194_` and the cases under `extends/` are new. Attribution and changes: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **With the upstream benchmark:** the cases `patterns/01_` to `patterns/95_` derive from its patterns. This dataset adds the ground truth and corrects the syntax for PHP 8; the cases `patterns/96_` to `patterns/197_` and the cases under `extends/` are new. Attribution and changes: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **With PHPCVEs:** its repositories are the corpus in which constructs are counted.
 
 **Internal Processing Flow** — the counting of construct usage is owned by the README section "How Usage Is Counted". The semantics of the ground truth are owned by [model.md](model.md).
